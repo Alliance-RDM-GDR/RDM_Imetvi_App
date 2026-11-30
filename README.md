@@ -27,7 +27,7 @@ organized and [`UPDATES.md`](UPDATES.md) for a chronological changelog.
   | LIF (Leica) | `.lif` | REMBI (microscopy) |
   | NetCDF | `.nc` `.nc4` | ISO 19115 via CF Conventions |
   | LAS/LAZ (LiDAR) | `.las` `.laz` | ISO 19115 / ASPRS LAS |
-  | NIfTI (MRI, BIDS) | `.nii` `.nii.gz` (+ JSON sidecar, `.bval/.bvec`) | BIDS 1.9.0 / NIfTI-1 / ARRIVE 2.0 |
+  | NIfTI (MRI, BIDS) | `.nii` `.nii.gz` (+ JSON sidecar, `.bval/.bvec`) | BIDS / NIfTI-1 / ARRIVE 2.0 |
   | Scanco micro-CT (AIM) | `.aim` (versions 020 and 030; + `.txt` dump and Amira `.hx` script) | REMBI (micro-CT acquisition + analysis) |
   | Cryo-EM (Thermo Fisher EPU) | `.mrc` `.mrcs` `.eer` (+ EPU `.xml` sidecar, `.jpg`, `.gain`) | MRC2014 / EMPIAR / REMBI |
   | EyeLink eye tracking | `.asc` (text export of an EDF recording) | BIDS eye-tracking recordings (formerly BEP020) |

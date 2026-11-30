@@ -90,12 +90,12 @@ STANDARDS_REGISTRY = {
         ],
     },
     "Neuroimaging (BIDS)": {
-        "standard_name": "BIDS 1.9.0 (Brain Imaging Data Structure) — MRI, with NIfTI-1 and ARRIVE 2.0",
-        "reference_url": "https://bids-specification.readthedocs.io/en/v1.9.0/",
+        "standard_name": "BIDS (Brain Imaging Data Structure) — MRI, with NIfTI-1 and ARRIVE 2.0",
+        "reference_url": "https://bids-specification.readthedocs.io/en/stable/",
         "secondary_url": "https://nifti.nimh.nih.gov/nifti-1",
         "secondary_label": "NIfTI-1 header specification (also: ARRIVE 2.0 guidelines, arriveguidelines.org)",
         "extra_links": [
-            ('BIDS — current release of the specification', 'https://bids-specification.readthedocs.io/en/stable/'),
+            ('ARRIVE 2.0 guidelines (animal research reporting)', 'https://arriveguidelines.org/'),
         ],
         "covered": [
             "Image geometry from the NIfTI header: matrix size, voxel size and "

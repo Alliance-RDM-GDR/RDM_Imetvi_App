@@ -89,10 +89,10 @@ STANDARDS_FR = {
         ],
     },
     "Neuroimaging (BIDS)": {
-        "standard_name": "BIDS 1.9.0 (Brain Imaging Data Structure) — IRM, avec NIfTI-1 et ARRIVE 2.0",
+        "standard_name": "BIDS (Brain Imaging Data Structure) — IRM, avec NIfTI-1 et ARRIVE 2.0",
         "secondary_label": "Spécification de l'en-tête NIfTI-1 (voir aussi : lignes directrices ARRIVE 2.0, arriveguidelines.org)",
         "extra_links": [
-            ('BIDS — version courante de la spécification', 'https://bids-specification.readthedocs.io/en/stable/'),
+            ('Lignes directrices ARRIVE 2.0 (rapports de recherche animale)', 'https://arriveguidelines.org/'),
         ],
         "covered": [
             "Géométrie de l'image d'après l'en-tête NIfTI : taille de la matrice, "

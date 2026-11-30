@@ -1,7 +1,7 @@
 # standardizers/nifti_neuroimaging_standardizer.py
 #
 # Maps raw NIfTI/BIDS-MRI output to BIDS-aligned fields and attaches the
-# standards-based suggestions (BIDS 1.9.0, NIfTI-1, ARRIVE 2.0) as _Suggestions.
+# standards-based suggestions (BIDS, NIfTI-1, ARRIVE 2.0) as _Suggestions.
 #
 # Matrix size is reported as MatrixSizeX/Y/Z rather than DimensionX/Y: a BIDS
 # session mixes T2w (128x128), DWI and BOLD (64x64) by design, and
@@ -88,7 +88,7 @@ def standardize_nifti_neuroimaging_metadata(raw_metadata):
         s = []
         in_bids = bool(raw.get("BIDSRoot"))
         if raw.get("DatasetDescriptionFound"):
-            s += dataset_description_suggestions(dd)
+            s += dataset_description_suggestions(dd, has_citation=bool(raw.get("CitationFile")))
             s += participants_suggestions(raw.get("ParticipantsColumns"))
         elif ent.get("sub") or in_bids:
             s += dataset_description_suggestions(None)

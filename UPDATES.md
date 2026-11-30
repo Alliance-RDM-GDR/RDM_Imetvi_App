@@ -40,13 +40,37 @@ listed newest first. For how the pieces fit together, see
     specification).
   - *GeoTIFF* gains the OGC GeoTIFF standard; *Astronomy* gains the FITS WCS
     papers; *BIDS (MRI)* gains a link to the current specification.
-  - Left as they were: the BIDS (MRI) suggestions are written against
-    BIDS 1.9.0 (the current release is 1.11.2, not re-checked rule by rule);
-    the astrophysical-simulation entry uses IVOA SimDM for its descriptive
+  - Left as they were: the astrophysical-simulation entry uses IVOA SimDM for its descriptive
     core only, and its second link (FAIR principles) is a guideline rather
     than a metadata standard.
+- **BIDS suggestions re-checked against BIDS 1.11.2** (`utils/bids.py`),
+  rule by rule. Findings:
+  - `RepetitionTime` and `VolumeTiming` are alternatives: a functional
+    image with `VolumeTiming` was wrongly reported as missing its timing.
+  - For `dwi`, `PhaseEncodingDirection` and `TotalReadoutTime` are only
+    recommended (required when fieldmaps with opposite phase encoding
+    exist). They no longer raise the "dataset incomplete" flag; a plain
+    suggestion remains (`BIDS_DWI_RECOMMENDED_MISSING`).
+  - `Authors` is only recommended when there is no `CITATION.cff`; one at
+    the dataset root now silences the suggestion (NIfTI and OME-Zarr).
+  - A bare `DatasetDOI` (`10.x/…`) is deprecated; it now gets a suggestion
+    to write it as `doi:` or `https://doi.org/` (`BIDS_DOI_BARE`).
+  - Deprecated suffixes (`FLASH`, `PD`, `T2star`, `phase`) are reported with
+    their replacement (`BIDS_DEPRECATED_SUFFIX`), also when no sidecar exists.
+  - BIDS Microscopy's model field is `ManufacturersModelName`;
+    `InstrumentModel` is not a BIDS field. The check, the parser and the
+    standardizer now use the BIDS name and still accept the old one.
+  - `derived_from` in `samples.tsv` no longer counts as Biosample/Specimen
+    information.
+  - Removed two claims BIDS does not make ("BIDS expects millimetres",
+    ORCID recommended by BIDS). Rules confirmed as stated: `Name` and
+    `BIDSVersion` required; `License`, `species`/`strain`/`sex`/`age`
+    recommended; `TaskName` required for functional images; `.bval`/`.bvec`
+    required for `dwi`; `PixelSize`/`PixelSizeUnits` required for Microscopy.
+  - Suggestion labels now read "BIDS 1.11" (was "BIDS 1.9.0"); "BEP031"
+    became "BIDS Microscopy".
 - Tests: `tests/test_standards_links.py` (well-formed https links, FR extra
-  links in step with EN, the old dead URLs stay gone). 384 passing.
+  links in step with EN, the old dead URLs stay gone). 393 passing.
 
 ---
 

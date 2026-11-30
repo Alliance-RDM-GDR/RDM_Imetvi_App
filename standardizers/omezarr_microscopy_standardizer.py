@@ -55,7 +55,7 @@ def standardize_omezarr_microscopy_metadata(raw_metadata):
         "Magnification": sidecar.get("Magnification", ""),
         "NA": sidecar.get("NumericalAperture", ""),
         "Immersion": sidecar.get("Immersion", ""),
-        "InstrumentModel": sidecar.get("InstrumentModel", ""),
+        "InstrumentModel": sidecar.get("ManufacturersModelName") or sidecar.get("InstrumentModel", ""),
         "SoftwareVersions": sidecar.get("SoftwareVersions", ""),
         "AcquisitionMode": sidecar.get("OtherAcquisitionParameters", ""),
         "SidecarPixelSize": (", ".join(f"{v:g}" for v in sidecar["PixelSize"])
@@ -76,7 +76,8 @@ def standardize_omezarr_microscopy_metadata(raw_metadata):
     if levels:
         s = []
         if raw.get("DatasetDescriptionFound"):
-            s += dataset_description_suggestions(dd)
+            dd_has_citation = bool(raw.get("CitationFile"))
+            s += dataset_description_suggestions(dd, has_citation=dd_has_citation)
         s += zarr_bids_suggestions(sidecar if raw.get("SidecarFound") else None,
                                    raw.get("SamplesColumns"), chans, raw.get("UnitsPresent", True))
         d["_Suggestions"] = s

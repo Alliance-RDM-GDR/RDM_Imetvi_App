@@ -150,6 +150,7 @@ def parse_nifti_metadata(file_path, application=None):
         dd = read_json(os.path.join(root, "dataset_description.json"))
         raw["DatasetDescription"] = summarize_dataset_description(dd)
         raw["DatasetDescriptionFound"] = dd is not None
+        raw["CitationFile"] = os.path.isfile(os.path.join(root, "CITATION.cff"))
         pt = os.path.join(root, "participants.tsv")
         if os.path.isfile(pt):
             try:

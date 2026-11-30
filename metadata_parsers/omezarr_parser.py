@@ -237,7 +237,7 @@ def parse_omezarr_metadata(file_path, application=None):
         if sidecar is not None:
             raw["Sidecar"] = sidecar
             for k in ("PixelSize", "PixelSizeUnits", "Magnification", "NumericalAperture",
-                      "Immersion", "InstrumentModel", "SoftwareVersions", "OtherAcquisitionParameters"):
+                      "Immersion", "Manufacturer", "ManufacturersModelName", "InstrumentModel", "SoftwareVersions", "OtherAcquisitionParameters"):
                 if k in sidecar:
                     text_lines.append(f"{k}: {sidecar[k]}")
             ps = sidecar.get("PixelSize")
@@ -277,6 +277,10 @@ def parse_omezarr_metadata(file_path, application=None):
             dd = store.read_json(dd_names[0]) if dd_names else None
         raw["DatasetDescriptionFound"] = dd is not None
         raw["DatasetDescription"] = summarize_dataset_description(dd)
+        raw["CitationFile"] = bool(
+            (disk_root and os.path.isfile(os.path.join(disk_root, "CITATION.cff")))
+            or any(n.rsplit("/", 1)[-1] == "CITATION.cff" and n.count("/") <= (dd_names[0].count("/") if dd_names else 0)
+                   for n in store.names))
         root_prefix = dd_names[0].rsplit("/", 1)[0] if dd_names and "/" in dd_names[0] else ""
         samples = f"{root_prefix}/samples.tsv" if root_prefix else "samples.tsv"
         raw["SamplesColumns"] = None

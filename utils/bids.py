@@ -13,6 +13,7 @@
 import csv
 import json
 import os
+import re
 
 COMPOUND_EXTENSIONS = (".nii.gz", ".ome.zarr")
 
@@ -184,18 +185,36 @@ def summarize_dataset_description(dd):
 
 # ── suggestion builders ─────────────────────────────────────────────────────
 
-_BIDS = "BIDS 1.9.0"
+_BIDS = "BIDS 1.11"
 _ARRIVE = "ARRIVE 2.0"
 _REMBI = "REMBI"
 _NGFF = "OME-NGFF 0.4"
+
+
+# Suffixes BIDS kept for backwards compatibility only (specification, MRI chapter)
+_DEPRECATED_SUFFIXES = {
+    "FLASH": ("It was removed; use a contrast-weighted suffix that says what the image shows.",
+              "Il a été retiré ; utilisez un suffixe de pondération qui dit ce que montre l'image."),
+    "PD": ("Use PDw (weighted image) or PDmap (parametric image).",
+           "Utilisez PDw (image pondérée) ou PDmap (image paramétrique)."),
+    "T2star": ("Use T2starw (weighted image) or T2starmap (parametric image).",
+               "Utilisez T2starw (image pondérée) ou T2starmap (image paramétrique)."),
+    "phase": ("Use the part-phase entity together with the bold suffix.",
+              "Utilisez l'entité part-phase avec le suffixe bold."),
+}
 
 
 def _s(code, standard, en, fr, flag=None):
     return {"Code": code, "Standard": standard, "Message": en, "Message_fr": fr, "Flag": flag}
 
 
-def dataset_description_suggestions(dd):
-    """Suggestions for a BIDS dataset_description.json (dict or None)."""
+def dataset_description_suggestions(dd, has_citation=False):
+    """
+    Suggestions for a BIDS dataset_description.json (dict or None).
+
+    has_citation -- a CITATION.cff sits at the dataset root; BIDS then does not
+    need Authors in dataset_description.json.
+    """
     out = []
     if dd is None:
         return [_s("BIDS_NO_DATASET_DESCRIPTION", _BIDS,
@@ -220,12 +239,14 @@ def dataset_description_suggestions(dd):
                       "dataset_description.json n'a pas de License. Recommandé : un identifiant de licence "
                       "(p. ex. CC-BY-4.0 ou CC0) pour que les conditions de réutilisation accompagnent les données.",
                       "BIDS_DATASET_INCOMPLETE"))
-    if _blank(dd.get("Authors")) and "Authors" not in template_keys:
+    if _blank(dd.get("Authors")) and "Authors" not in template_keys and not has_citation:
         out.append(_s("BIDS_AUTHORS_MISSING", _BIDS,
-                      "dataset_description.json has no Authors. List the people who should be credited "
-                      "(ORCID iDs are recommended).",
-                      "dataset_description.json n'a pas d'Authors. Indiquez les personnes à créditer "
-                      "(les identifiants ORCID sont recommandés).",
+                      "dataset_description.json has no Authors and the dataset has no CITATION.cff. BIDS "
+                      "recommends one of them; list the people who should be credited "
+                      "(ORCID iDs make credit unambiguous).",
+                      "dataset_description.json n'a pas d'Authors et le jeu de données n'a pas de CITATION.cff. "
+                      "BIDS recommande l'un des deux ; indiquez les personnes à créditer "
+                      "(les identifiants ORCID rendent le crédit sans ambiguïté).",
                       "BIDS_DATASET_INCOMPLETE"))
     if _blank(dd.get("DatasetDOI")) and _blank(dd.get("ReferencesAndLinks")):
         out.append(_s("BIDS_DOI_MISSING", _BIDS,
@@ -233,6 +254,13 @@ def dataset_description_suggestions(dd):
                       "(e.g. the FRDR DOI) once minted so the metadata is self-citing.",
                       "Aucun DatasetDOI ni ReferencesAndLinks dans dataset_description.json. Ajoutez le DOI du "
                       "dépôt (p. ex. FRDR) une fois attribué.", None))
+    doi = dd.get("DatasetDOI")
+    if isinstance(doi, str) and doi.strip() and not re.match(r"^(doi:|https?://)", doi.strip(), re.I):
+        out.append(_s("BIDS_DOI_BARE", _BIDS,
+                      f"DatasetDOI '{doi.strip()}' is a bare DOI, which BIDS deprecates. Write it as a URI, "
+                      "e.g. doi:" + doi.strip() + " or https://doi.org/" + doi.strip() + ".",
+                      f"DatasetDOI « {doi.strip()} » est un DOI nu, désuet selon BIDS. Écrivez-le sous forme "
+                      "d'URI, p. ex. doi:" + doi.strip() + " ou https://doi.org/" + doi.strip() + ".", None))
     return out
 
 
@@ -257,11 +285,22 @@ def participants_suggestions(columns):
     return []
 
 
+def _deprecated_suffix_suggestions(suffix):
+    replacement = _DEPRECATED_SUFFIXES.get(suffix)
+    if not replacement:
+        return []
+    return [_s("BIDS_DEPRECATED_SUFFIX", _BIDS,
+               f"The '{suffix}' suffix is deprecated in BIDS and should not be used in new datasets. "
+               + replacement[0],
+               f"Le suffixe « {suffix} » est désuet dans BIDS et ne devrait pas servir pour de nouveaux "
+               "jeux de données. " + replacement[1], None)]
+
+
 def sidecar_suggestions(sidecar, suffix, has_bval_bvec=None, sidecar_found=True):
     """Suggestions for a BIDS MRI JSON sidecar of a given suffix (T2w, dwi, bold...)."""
     out = []
     if not sidecar_found:
-        return [_s("BIDS_NO_SIDECAR", _BIDS,
+        return _deprecated_suffix_suggestions(suffix) + [_s("BIDS_NO_SIDECAR", _BIDS,
                    "No JSON sidecar found for this image. BIDS requires acquisition parameters "
                    "(e.g. RepetitionTime, EchoTime, PhaseEncodingDirection) in a sidecar.",
                    "Aucun fichier JSON associé à cette image. BIDS exige les paramètres d'acquisition "
@@ -281,23 +320,33 @@ def sidecar_suggestions(sidecar, suffix, has_bval_bvec=None, sidecar_found=True)
                       "BIDS expects such fields to be omitted (or given a real value), not filled with text.",
                       f"{len(unspecified)} champ(s) du JSON valent « Value was not specified ». BIDS attend que "
                       "ces champs soient omis (ou renseignés), pas remplis avec du texte.", None))
+    sc = sidecar or {}
     required = []
     if suffix in ("bold", "cbv", "phase"):
-        required = ["RepetitionTime", "TaskName"]
-    elif suffix == "dwi":
-        required = ["PhaseEncodingDirection", "TotalReadoutTime"]
-    missing = [k for k in required if _blank((sidecar or {}).get(k))]
+        # RepetitionTime and VolumeTiming are mutually exclusive ways to give the timing
+        if _blank(sc.get("RepetitionTime")) and _blank(sc.get("VolumeTiming")):
+            required.append("RepetitionTime")
+        if _blank(sc.get("TaskName")):
+            required.append("TaskName")
+    missing = required
     if missing:
         out.append(_s("BIDS_SIDECAR_REQUIRED_MISSING", _BIDS,
                       f"Sidecar for a '{suffix}' image is missing {', '.join(missing)}, which BIDS "
-                      "requires or strongly recommends for this suffix.",
-                      f"Le JSON d'une image « {suffix} » n'a pas {', '.join(missing)}, requis ou fortement "
-                      "recommandé par BIDS pour ce suffixe.", "BIDS_DATASET_INCOMPLETE"))
-    if suffix == "dwi" and has_bval_bvec is False:
-        out.append(_s("BIDS_DWI_NO_BVAL_BVEC", _BIDS,
-                      "Diffusion image without matching .bval/.bvec files: BIDS requires both.",
-                      "Image de diffusion sans fichiers .bval/.bvec associés : BIDS exige les deux.",
+                      "requires for functional images (RepetitionTime may be replaced by VolumeTiming).",
+                      f"Le JSON d'une image « {suffix} » n'a pas {', '.join(missing)}, requis par BIDS "
+                      "pour les images fonctionnelles (RepetitionTime peut être remplacé par VolumeTiming).",
                       "BIDS_DATASET_INCOMPLETE"))
+    if suffix == "dwi":
+        rec = [k for k in ("PhaseEncodingDirection", "TotalReadoutTime") if _blank(sc.get(k))]
+        if rec:
+            out.append(_s("BIDS_DWI_RECOMMENDED_MISSING", _BIDS,
+                          f"Sidecar for a 'dwi' image has no {', '.join(rec)}. BIDS recommends them (they "
+                          "become required when fieldmaps with opposite phase encoding are present) and "
+                          "distortion correction needs them.",
+                          f"Le JSON d'une image « dwi » n'a pas {', '.join(rec)}. BIDS les recommande (ils "
+                          "deviennent requis si des cartes de champ à encodage de phase opposé existent) et "
+                          "la correction des distorsions en a besoin.", None))
+    out += _deprecated_suffix_suggestions(suffix)
     return out
 
 
@@ -306,9 +355,9 @@ def nifti_geometry_suggestions(sform_code, qform_code, spatial_unit="mm"):
     if spatial_unit not in ("mm", "meter", "micron"):
         out.append(_s("NIFTI_UNITS_UNSET", "NIfTI-1",
                       "The header does not declare spatial units (xyzt_units): voxel sizes cannot be "
-                      "interpreted safely. BIDS expects millimetres; set xyzt_units accordingly.",
+                      "interpreted safely. Millimetres are the usual unit; set xyzt_units accordingly.",
                       "L'en-tête ne déclare pas d'unités spatiales (xyzt_units) : les tailles de voxel ne "
-                      "peuvent pas être interprétées avec certitude. BIDS attend des millimètres.", None))
+                      "peuvent pas être interprétées avec certitude. Les millimètres sont l'unité usuelle.", None))
     if int(sform_code) == 0 and int(qform_code) == 0:
         return out + [_s("NIFTI_NO_SPATIAL_TRANSFORM", "NIfTI-1",
                    "Neither sform nor qform is set: the image has no defined position/orientation in space.",
@@ -328,7 +377,7 @@ def zarr_bids_suggestions(sidecar, sample_columns, channels, ngff_units_ok):
     """Suggestions for a BIDS-Microscopy OME-Zarr (sidecar may be None)."""
     out = []
     if sidecar is None:
-        out.append(_s("BIDS_MICR_NO_SIDECAR", "BIDS Microscopy (BEP031)",
+        out.append(_s("BIDS_MICR_NO_SIDECAR", "BIDS Microscopy",
                       "No JSON sidecar beside the OME-Zarr. BIDS Microscopy requires PixelSize and "
                       "PixelSizeUnits there.",
                       "Aucun JSON à côté de l'OME-Zarr. BIDS Microscopie y exige PixelSize et PixelSizeUnits.",
@@ -340,8 +389,10 @@ def zarr_bids_suggestions(sidecar, sample_columns, channels, ngff_units_ok):
                           f"Sidecar is missing required field(s): {', '.join(missing)}.",
                           f"Champ(s) requis manquant(s) dans le JSON : {', '.join(missing)}.",
                           "BIDS_DATASET_INCOMPLETE"))
-        rec = [k for k in ("Manufacturer", "InstrumentModel", "SoftwareVersions", "Magnification",
-                           "NumericalAperture", "SampleEnvironment") if _blank(sidecar.get(k))]
+        model = sidecar.get("ManufacturersModelName") or sidecar.get("InstrumentModel")  # the latter is not BIDS
+        rec = [k for k in ("Manufacturer", "ManufacturersModelName", "SoftwareVersions", "Magnification",
+                           "NumericalAperture", "SampleEnvironment")
+               if _blank(model if k == "ManufacturersModelName" else sidecar.get(k))]
         if rec:
             out.append(_s("REMBI_ACQUISITION_RECOMMENDED", f"{_REMBI} / BIDS Microscopy",
                           "Recommended acquisition fields absent from the sidecar: " + ", ".join(rec)
@@ -366,7 +417,7 @@ def zarr_bids_suggestions(sidecar, sample_columns, channels, ngff_units_ok):
                       "Les canaux n'ont pas d'étiquette : nommez-les (marqueur/fluorophore) dans « omero ».",
                       None))
     cols = {c.strip().lower() for c in (sample_columns or [])}
-    if not cols or cols <= {"participant_id", "sample_id", "sample_type"}:
+    if not cols or cols <= {"participant_id", "sample_id", "sample_type", "derived_from"}:
         out.append(_s("REMBI_BIOSAMPLE_MISSING", f"{_REMBI} (Biosample/Specimen)",
                       "samples.tsv only identifies the sample. REMBI asks for Biosample (organism, strain, "
                       "genotype, treatment/group) and Specimen (fixation, clearing, labelling: antibodies/"
