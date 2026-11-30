@@ -11,7 +11,7 @@ from PyQt5.QtWidgets import (
     QPushButton, QTextEdit, QFileDialog, QMessageBox,
     QLabel, QComboBox, QProgressDialog, QDialog,
     QScrollArea, QFormLayout, QLineEdit, QDialogButtonBox,
-    QTabWidget, QGroupBox, QSplitter, QAction, QMenu, QShortcut
+    QTabWidget, QGroupBox, QSplitter, QAction, QMenu, QShortcut, QTextBrowser
 )
 from PyQt5.QtCore import QThread, pyqtSignal, Qt, QSettings
 from PyQt5.QtGui import QPixmap, QTextCharFormat, QKeySequence
@@ -523,12 +523,14 @@ class MetadataViewer(QWidget):
         self.field_search.setClearButtonEnabled(True)
         self.field_search.textChanged.connect(lambda _: self._render_recommended())
         recommended_layout.addWidget(self.field_search)
-        self.recommended_metadata_display = QTextEdit()
+        self.recommended_metadata_display = QTextBrowser()  # a QTextEdit would not follow links
+        self.recommended_metadata_display.setOpenExternalLinks(True)
         self.recommended_metadata_display.setReadOnly(True)
         recommended_layout.addWidget(self.recommended_metadata_display)
         self.tab_widget.addTab(recommended_tab, "")
 
-        self.curation_display = QTextEdit()
+        self.curation_display = QTextBrowser()  # a QTextEdit would not follow links
+        self.curation_display.setOpenExternalLinks(True)
         self.curation_display.setReadOnly(True)
         self.tab_widget.addTab(self.curation_display, "")
 
