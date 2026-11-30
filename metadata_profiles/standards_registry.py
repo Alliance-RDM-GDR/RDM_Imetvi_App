@@ -16,7 +16,7 @@ STANDARDS_REGISTRY = {
     "Microscopy": {
         "standard_name": "REMBI (Recommended Metadata for Biological Images)",
         "reference_url": "https://doi.org/10.1038/s41592-021-01166-8",
-        "secondary_url": "https://www.ebi.ac.uk/bioimage-archive/rembi/",
+        "secondary_url": "https://www.ebi.ac.uk/bioimage-archive/rembi-help-overview/",
         "secondary_label": "BioImage Archive — REMBI guidance",
         "covered": [
             "Image Acquisition: objective, numerical aperture, magnification, "
@@ -124,8 +124,11 @@ STANDARDS_REGISTRY = {
     "Microscopy (OME-Zarr)": {
         "standard_name": "OME-NGFF 0.4 (OME-Zarr) with BIDS Microscopy (BEP031) and REMBI",
         "reference_url": "https://ngff.openmicroscopy.org/0.4/",
-        "secondary_url": "https://bids-specification.readthedocs.io/en/stable/appendices/microscopy.html",
+        "secondary_url": "https://bids-specification.readthedocs.io/en/stable/modality-specific-files/microscopy.html",
         "secondary_label": "BIDS Microscopy specification (also: REMBI, doi:10.1038/s41592-021-01166-8)",
+        "extra_links": [
+            ('REMBI guidance (BioImage Archive)', 'https://www.ebi.ac.uk/bioimage-archive/rembi-help-overview/'),
+        ],
         "covered": [
             "OME-NGFF: axes (names, types, units), multiscale pyramid levels, "
             "scale transforms (pixel size normalized to µm), channel labels "
@@ -160,7 +163,7 @@ STANDARDS_REGISTRY = {
     "Micro-CT (Scanco)": {
         "standard_name": "REMBI (Recommended Metadata for Biological Images) — Scanco micro-CT (AIM)",
         "reference_url": "https://doi.org/10.1038/s41592-021-01166-8",
-        "secondary_url": "https://www.ebi.ac.uk/bioimage-archive/rembi/",
+        "secondary_url": "https://www.ebi.ac.uk/bioimage-archive/rembi-help-overview/",
         "secondary_label": "BioImage Archive — REMBI guidance",
         "covered": [
             "Image acquisition: voxel size and matrix size, physical extent, voxel "
@@ -199,6 +202,9 @@ STANDARDS_REGISTRY = {
         "reference_url": "https://www.ccpem.ac.uk/mrc_format/mrc2014.php",
         "secondary_url": "https://www.ebi.ac.uk/empiar/deposition/",
         "secondary_label": "EMPIAR — deposition requirements",
+        "extra_links": [
+            ('EMPIAR — Electron Microscopy Public Image Archive', 'https://www.ebi.ac.uk/empiar/'),
+        ],
         "covered": [
             "Image acquisition: image size, pixel size (Å, checked between the MRC "
             "header and the EPU XML), accelerating voltage, nominal magnification, "
@@ -229,9 +235,12 @@ STANDARDS_REGISTRY = {
     },
     "Eye Tracking": {
         "standard_name": "BIDS eye-tracking extension (BEP020) — SR Research EyeLink",
-        "reference_url": "https://bids.neuroimaging.io/extensions/beps/bep_020.html",
+        "reference_url": "https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html",
         "secondary_url": "https://www.sr-research.com/support/",
         "secondary_label": "SR Research — EyeLink support",
+        "extra_links": [
+            ('BIDS — list of extension proposals (BEPs)', 'https://bids.neuroimaging.io/extensions/beps.html'),
+        ],
         "covered": [
             "Recording: sampling frequency (header and observed from timestamps), "
             "recorded eye, tracking method, filter level, sample type, pupil "
@@ -263,6 +272,9 @@ STANDARDS_REGISTRY = {
         "reference_url": "https://www.iso.org/standard/53798.html",
         "secondary_url": "https://datatracker.ietf.org/doc/html/rfc7946",
         "secondary_label": "GeoJSON — RFC 7946",
+        "extra_links": [
+            ('ESRI Shapefile technical description', 'https://www.esri.com/content/dam/esrisites/sitecore-archive/Files/Pdfs/library/whitepapers/pdfs/shapefile.pdf'),
+        ],
         "covered": [
             "Reference system: the .prj definition (name, geographic or projected, "
             "unit, EPSG code when one matches) for a shapefile; the 'crs' member or "
@@ -309,8 +321,8 @@ STANDARDS_REGISTRY = {
     "Microscopy (Leica)": {
         "standard_name": "REMBI (Recommended Metadata for Biological Images) — Leica LIF",
         "reference_url": "https://doi.org/10.1038/s41592-021-01166-8",
-        "secondary_url": "https://www.leica-microsystems.com/science-lab/life-science/lif-file-format/",
-        "secondary_label": "Leica — LIF file format overview",
+        "secondary_url": "https://bio-formats.readthedocs.io/en/stable/formats/leica-lif.html",
+        "secondary_label": "Bio-Formats — Leica LIF format notes",
         "covered": [
             "Image Acquisition: image name, series count, dimensions (X/Y/Z/T), "
             "number of channels, pixel size (µm/pixel in X/Y/Z), bit depth per channel.",
@@ -373,8 +385,8 @@ STANDARDS_REGISTRY = {
     "Remote Sensing (LiDAR)": {
         "standard_name": "ISO 19115 (Geographic Information — Metadata) / ASPRS LAS",
         "reference_url": "https://www.iso.org/standard/53798.html",
-        "secondary_url": "https://www.asprs.org/divisions-committees/lidar-division/laser-las-file-format-exchange-activities",
-        "secondary_label": "ASPRS — LAS specification",
+        "secondary_url": "https://www.ogc.org/standards/las/",
+        "secondary_label": "OGC — LAS community standard",
         "covered": [
             "LAS version, point data format (what each point record stores — "
             "XYZ only, +GPS time, +RGB color, +near-infrared), point count, "

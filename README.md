@@ -67,6 +67,9 @@ organized and [`UPDATES.md`](UPDATES.md) for a chronological changelog.
   status per file; a status strip counts curation flags, suggestions and
   missing required fields and jumps to the details. Drag files or folders
   onto the window; the window remembers its size, language and last folder.
+- 🔗 **Standards references** — the *Standards* button lists the metadata
+  standard behind every context with links to its official specification;
+  the Recommended Fields tab shows the one that applies to the open file.
 - 💬 **Tooltips on every toolbar action** — hover any button to see what
   it does before clicking it.
 - 🌳 **Readable CRS WKT** — a CRS's WKT definition (often 1000+ characters

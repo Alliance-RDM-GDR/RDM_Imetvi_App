@@ -94,6 +94,12 @@ STRINGS_EN = {
     "progress_batch_loading_title": "Batch Loading",
     "progress_processing": "Processing {filename} ({current}/{total})",
     "progress_checksums": "Checking duplicates and integrity ({current}/{total})…",
+    "ui_standards_btn": "Standards",
+    "ui_standards_tip": "Links to the metadata standards this app follows",
+    "ui_standards_title": "Metadata standards and references",
+    "ui_standards_reference": "Reference standard:",
+    "ui_standards_intro": "Official references for each context. The current one is listed first.",
+    "ui_standards_current": "current context",
     "ui_status_loading": "Reading {n} files… this can take a while for large folders.",
 
     # --- Metadata editor dialog ---

@@ -94,6 +94,12 @@ STRINGS_FR = {
     "progress_batch_loading_title": "Chargement par lot",
     "progress_processing": "Traitement de {filename} ({current}/{total})",
     "progress_checksums": "Vérification des doublons et de l'intégrité ({current}/{total})…",
+    "ui_standards_btn": "Normes",
+    "ui_standards_tip": "Liens vers les normes de métadonnées suivies par l'application",
+    "ui_standards_title": "Normes de métadonnées et références",
+    "ui_standards_reference": "Norme de référence :",
+    "ui_standards_intro": "Références officielles de chaque contexte. Le contexte actuel est en premier.",
+    "ui_standards_current": "contexte actuel",
     "ui_status_loading": "Lecture de {n} fichiers… cela peut prendre du temps pour les gros dossiers.",
 
     # --- Metadata editor dialog ---

@@ -129,6 +129,9 @@ STANDARDS_FR = {
     "Microscopy (OME-Zarr)": {
         "standard_name": "OME-NGFF 0.4 (OME-Zarr) avec BIDS Microscopy (BEP031) et REMBI",
         "secondary_label": "Spécification BIDS Microscopy (voir aussi : REMBI, doi:10.1038/s41592-021-01166-8)",
+        "extra_links": [
+            ('Guide REMBI (BioImage Archive)', 'https://www.ebi.ac.uk/bioimage-archive/rembi-help-overview/'),
+        ],
         "covered": [
             "OME-NGFF : axes (noms, types, unités), niveaux de la pyramide "
             "multi-échelle, transformations d'échelle (taille de pixel normalisée "
@@ -210,6 +213,9 @@ STANDARDS_FR = {
     "Cryo-EM": {
         "standard_name": "MRC2014 / EMPIAR / REMBI — cryo-EM (Thermo Fisher EPU)",
         "secondary_label": "EMPIAR — exigences de dépôt",
+        "extra_links": [
+            ("EMPIAR — archive publique d'images de microscopie électronique", 'https://www.ebi.ac.uk/empiar/'),
+        ],
         "covered": [
             "Acquisition de l'image : taille de l'image, taille de pixel (Å, vérifiée "
             "entre l'en-tête MRC et le XML EPU), tension d'accélération, grossissement "
@@ -243,6 +249,9 @@ STANDARDS_FR = {
     "Eye Tracking": {
         "standard_name": "Extension BIDS pour l'oculométrie (BEP020) — SR Research EyeLink",
         "secondary_label": "SR Research — assistance EyeLink",
+        "extra_links": [
+            ("BIDS — liste des propositions d'extension (BEP)", 'https://bids.neuroimaging.io/extensions/beps.html'),
+        ],
         "covered": [
             "Enregistrement : fréquence d'échantillonnage (en-tête et observée à partir "
             "des horodatages), œil enregistré, méthode de suivi, niveau de filtre, type "
@@ -274,6 +283,9 @@ STANDARDS_FR = {
     "Vector GIS": {
         "standard_name": "ISO 19115 — Shapefile ESRI et GeoJSON (RFC 7946)",
         "secondary_label": "GeoJSON — RFC 7946",
+        "extra_links": [
+            ('Description technique du Shapefile ESRI', 'https://www.esri.com/content/dam/esrisites/sitecore-archive/Files/Pdfs/library/whitepapers/pdfs/shapefile.pdf'),
+        ],
         "covered": [
             "Système de référence : la définition du .prj (nom, géographique ou projeté, "
             "unité, code EPSG lorsqu'il correspond) pour un shapefile ; le membre « crs » "
@@ -319,7 +331,7 @@ STANDARDS_FR = {
     },
     "Microscopy (Leica)": {
         "standard_name": "REMBI (Recommended Metadata for Biological Images) — Leica LIF",
-        "secondary_label": "Leica — aperçu du format de fichier LIF",
+        "secondary_label": "Bio-Formats — notes sur le format Leica LIF",
         "covered": [
             "Acquisition de l'image : nom de l'image, nombre de séries, dimensions "
             "(X/Y/Z/T), nombre de canaux, taille de pixel (µm/pixel en X/Y/Z), "
@@ -384,7 +396,7 @@ STANDARDS_FR = {
     },
     "Remote Sensing (LiDAR)": {
         "standard_name": "ISO 19115 (Information géographique — Métadonnées) / ASPRS LAS",
-        "secondary_label": "ASPRS — spécification LAS",
+        "secondary_label": "OGC — norme communautaire LAS",
         "covered": [
             "Version LAS, format des données de points (ce que stocke chaque "
             "enregistrement de point — XYZ seulement, +temps GPS, +couleur RVB, "

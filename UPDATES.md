@@ -6,6 +6,28 @@ listed newest first. For how the pieces fit together, see
 
 ---
 
+## 2026-11-30 — Links to the standards
+
+- New **Standards** button (toolbar): lists every standard the app knows,
+  with links to its official reference, the current context first. The
+  Recommended Fields tab also opens with a *Reference standard* line, and
+  the Curation and Recommended tabs now follow links (they were
+  `QTextEdit`s, which draw links without opening them).
+- Registry entries may carry `extra_links` (label, URL; translated in
+  `standards_fr.py`): ESRI Shapefile description (Vector GIS), EMPIAR
+  (Cryo-EM), BIDS extension list (Eye Tracking), REMBI guidance
+  (OME-Zarr).
+- Every URL in the registry was checked. Five were dead and were replaced:
+  REMBI guidance (BioImage Archive), BIDS microscopy specification, the
+  BEP020 page (eye tracking now points at the BIDS physiological and
+  other continuous recordings specification), the Leica LIF page
+  (Bio-Formats notes) and the ASPRS LAS page (OGC LAS standard).
+  `iso.org` and `cipa.jp` refuse automated requests but are valid.
+- Tests: `tests/test_standards_links.py` (well-formed https links, FR extra
+  links in step with EN, the old dead URLs stay gone). 384 passing.
+
+---
+
 ## 2026-11-29 — Interface reorganisation
 
 Layout and workflow changes only; no parser or standardizer behaviour changed.

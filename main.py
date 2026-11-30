@@ -73,6 +73,7 @@ from i18n import tr, set_language, get_language, LANGUAGES
 from ui.fields_view import build_recommended_html, format_suggestion
 from ui.file_list import FileListPanel, file_flags, summarize
 from ui.status_strip import StatusStrip
+from ui.standards_view import all_standards_html, link_items, standard_line_html
 
 # === Format / Context registries ===
 # Each format declares which extensions it handles, its parser, and which
@@ -458,6 +459,10 @@ class MetadataViewer(QWidget):
         self.standards_info_btn.clicked.connect(self.show_standards_info)
         top_layout.addWidget(self.standards_info_btn)
 
+        self.standards_list_btn = QPushButton()
+        self.standards_list_btn.clicked.connect(self.show_standards_list)
+        top_layout.addWidget(self.standards_list_btn)
+
         self.language_label = QLabel()
         self.language_dropdown = QComboBox()
         self.language_dropdown.addItems(list(LANGUAGES.keys()))
@@ -619,6 +624,8 @@ class MetadataViewer(QWidget):
         self.app_label.setText(tr("label_select_application"))
         self.standards_info_btn.setText("ⓘ " + tr("btn_standards_info"))
         self.standards_info_btn.setToolTip(tr("tooltip_standards_info"))
+        self.standards_list_btn.setText("🔗 " + tr("ui_standards_btn"))
+        self.standards_list_btn.setToolTip(tr("ui_standards_tip"))
         self.language_label.setText(tr("label_language"))
 
         self.load_file_btn.setText(tr("btn_load_file"))
@@ -767,8 +774,7 @@ class MetadataViewer(QWidget):
 
             html = (
                 f"<h3>{info['standard_name']}</h3>"
-                f"<p><a href=\"{info['reference_url']}\">{info['reference_url']}</a></p>"
-                f"<p><a href=\"{info['secondary_url']}\">{info['secondary_label']}</a></p>"
+                + "".join(f"<p><a href=\"{url}\">{label}</a></p>" for label, url in link_items(info)) +
                 f"<p><b>{tr('text_covers')}</b></p>"
                 f"<ul>{covered_html}</ul>"
                 f"<p><b>{tr('text_not_covered')}</b></p>"
@@ -782,6 +788,22 @@ class MetadataViewer(QWidget):
         close_btn.clicked.connect(dialog.accept)
         dialog_layout.addWidget(close_btn)
 
+        dialog.setLayout(dialog_layout)
+        dialog.exec_()
+
+    def show_standards_list(self):
+        """Every standard the app knows, with links; the current context comes first."""
+        dialog = QDialog(self)
+        dialog.setWindowTitle(tr("ui_standards_title"))
+        dialog.resize(640, 560)
+        dialog_layout = QVBoxLayout()
+        browser = QTextBrowser()
+        browser.setOpenExternalLinks(True)
+        browser.setHtml(all_standards_html(self.app_dropdown.currentText()))
+        dialog_layout.addWidget(browser)
+        close_btn = QPushButton(tr("btn_close"))
+        close_btn.clicked.connect(dialog.accept)
+        dialog_layout.addWidget(close_btn)
         dialog.setLayout(dialog_layout)
         dialog.exec_()
 
@@ -1091,6 +1113,7 @@ class MetadataViewer(QWidget):
             os.path.basename(self.current_display_file_path),
             show_empty=self.show_empty_action.isChecked(),
             filter_text=self.field_search.text(),
+            standard_html=standard_line_html(self.app_dropdown.currentText()),
         ))
 
     def render_metadata(self, file_path, text_report, standardized_metadata):

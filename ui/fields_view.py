@@ -87,11 +87,12 @@ def _value_html(key, value):
     return escape(str(value)), str(value)
 
 
-def build_recommended_html(standardized_metadata, profile, file_name, show_empty=False, filter_text=""):
+def build_recommended_html(standardized_metadata, profile, file_name, show_empty=False, filter_text="", standard_html=""):
     """
     HTML for the Recommended Fields tab.
 
     show_empty  -- also list fields whose value is empty (required ones are always listed).
+    standard_html -- optional 'Reference standard' line with links, shown under the file name.
     filter_text -- case-insensitive substring; keeps only the rows (and suggestions) that match.
     """
     needle = (filter_text or "").strip().lower()
@@ -99,6 +100,8 @@ def build_recommended_html(standardized_metadata, profile, file_name, show_empty
     suggestions = standardized_metadata.get("_Suggestions") or []
 
     parts = [f"<p><b>{escape(tr('label_file'))}</b> {escape(file_name)}</p>"]
+    if standard_html:
+        parts.append(standard_html)
 
     if suggestions:
         shown = [s for s in suggestions
