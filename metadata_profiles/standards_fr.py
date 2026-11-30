@@ -47,6 +47,9 @@ STANDARDS_FR = {
     "Remote Sensing": {
         "standard_name": "ISO 19115 (Information géographique — Métadonnées)",
         "secondary_label": "FGDC — aperçu des métadonnées géospatiales ISO",
+        "extra_links": [
+            ('OGC — norme GeoTIFF', 'https://www.ogc.org/standards/geotiff/'),
+        ],
         "covered": [
             "Référence spatiale : SCR (code EPSG, WKT), boîte englobante, "
             "résolution des pixels, nombre et descriptions des bandes, valeur "
@@ -88,6 +91,9 @@ STANDARDS_FR = {
     "Neuroimaging (BIDS)": {
         "standard_name": "BIDS 1.9.0 (Brain Imaging Data Structure) — IRM, avec NIfTI-1 et ARRIVE 2.0",
         "secondary_label": "Spécification de l'en-tête NIfTI-1 (voir aussi : lignes directrices ARRIVE 2.0, arriveguidelines.org)",
+        "extra_links": [
+            ('BIDS — version courante de la spécification', 'https://bids-specification.readthedocs.io/en/stable/'),
+        ],
         "covered": [
             "Géométrie de l'image d'après l'en-tête NIfTI : taille de la matrice, "
             "taille et unités des voxels, nombre de volumes et pas de temps, "
@@ -127,10 +133,11 @@ STANDARDS_FR = {
         ],
     },
     "Microscopy (OME-Zarr)": {
-        "standard_name": "OME-NGFF 0.4 (OME-Zarr) avec BIDS Microscopy (BEP031) et REMBI",
+        "standard_name": 'OME-NGFF (OME-Zarr, 0.4 et 0.5) avec BIDS Microscopy et REMBI',
         "secondary_label": "Spécification BIDS Microscopy (voir aussi : REMBI, doi:10.1038/s41592-021-01166-8)",
         "extra_links": [
             ('Guide REMBI (BioImage Archive)', 'https://www.ebi.ac.uk/bioimage-archive/rembi-help-overview/'),
+            ('Spécification OME-NGFF 0.5 (Zarr v3)', 'https://ngff.openmicroscopy.org/specifications/0.5/index.html'),
         ],
         "covered": [
             "OME-NGFF : axes (noms, types, unités), niveaux de la pyramide "
@@ -247,7 +254,7 @@ STANDARDS_FR = {
         ],
     },
     "Eye Tracking": {
-        "standard_name": "Extension BIDS pour l'oculométrie (BEP020) — SR Research EyeLink",
+        "standard_name": "Enregistrements d'oculométrie BIDS (anciennement BEP020) — SR Research EyeLink",
         "secondary_label": "SR Research — assistance EyeLink",
         "extra_links": [
             ("BIDS — liste des propositions d'extension (BEP)", 'https://bids.neuroimaging.io/extensions/beps.html'),
@@ -273,8 +280,8 @@ STANDARDS_FR = {
             "Descriptions du participant, de la séance, de la tâche et du stimulus : le "
             "fichier ASC n'en contient que ce que le code de l'expérience a consigné "
             "sous forme de messages.",
-            "Conversion vers BIDS (_eyetrack.tsv.gz et son fichier .json) : BEP020 est "
-            "encore une proposition ; cette application rapporte les champs, elle ne les écrit pas.",
+            "Conversion vers BIDS (un _physio.tsv.gz avec PhysioType \"eyetrack\", son fichier "
+            ".json et _physioevents) : cette application rapporte les champs, elle ne les écrit pas.",
             "Qualité des données du regard au-delà de la validation du suivi oculaire "
             "(précision, perte de données par essai, dérive) : de l'analyse, pas des métadonnées.",
             "Autres suivis oculaires (Tobii, Pupil Labs) et fichiers EDF binaires.",
@@ -353,8 +360,12 @@ STANDARDS_FR = {
         ],
     },
     "General / HDF5": {
-        "standard_name": "HDF5 (Hierarchical Data Format, version 5)",
+        "standard_name": 'HDF5 — conteneur générique (il ne définit pas de norme de métadonnées)',
         "secondary_label": "Documentation de h5py",
+        "extra_links": [
+            ('Conventions CF — données climatiques et de prévision', 'https://cfconventions.org/'),
+            ('NeXus — norme fondée sur HDF5 pour les neutrons, rayons X et muons', 'https://www.nexusformat.org/'),
+        ],
         "covered": [
             "Structure du conteneur : groupes, jeux de données, dimensions, types "
             "de données, filtres de compression (gzip, szip, lzf, etc.).",
@@ -374,8 +385,11 @@ STANDARDS_FR = {
         ],
     },
     "Remote Sensing (NetCDF)": {
-        "standard_name": "ISO 19115 (Information géographique — Métadonnées) via les conventions CF",
-        "secondary_label": "Conventions CF pour les métadonnées climatiques et de prévision",
+        "standard_name": 'Conventions CF avec attributs de découverte ACDD (correspond à ISO 19115)',
+        "secondary_label": "ACDD 1.3 — convention d'attributs pour la découverte des données",
+        "extra_links": [
+            ('ISO 19115 — Information géographique, métadonnées', 'https://www.iso.org/standard/53798.html'),
+        ],
         "covered": [
             "Attributs globaux : version des conventions, établissement, titre, "
             "historique de traitement, source.",
@@ -458,6 +472,9 @@ STANDARDS_FR = {
     "Astronomy": {
         "standard_name": "FITS (Flexible Image Transport System)",
         "secondary_label": "Documentation de astropy.io.fits",
+        "extra_links": [
+            ('FITS WCS — articles sur le système de coordonnées du monde', 'https://fits.gsfc.nasa.gov/fits_wcs.html'),
+        ],
         "covered": [
             "Cartes d'en-tête : télescope, instrument, objet, date d'observation "
             "(DATE-OBS, MJD-OBS, DATE-END), temps d'exposition, filtre, "

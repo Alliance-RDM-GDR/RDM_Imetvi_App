@@ -30,9 +30,9 @@ organized and [`UPDATES.md`](UPDATES.md) for a chronological changelog.
   | NIfTI (MRI, BIDS) | `.nii` `.nii.gz` (+ JSON sidecar, `.bval/.bvec`) | BIDS 1.9.0 / NIfTI-1 / ARRIVE 2.0 |
   | Scanco micro-CT (AIM) | `.aim` (versions 020 and 030; + `.txt` dump and Amira `.hx` script) | REMBI (micro-CT acquisition + analysis) |
   | Cryo-EM (Thermo Fisher EPU) | `.mrc` `.mrcs` `.eer` (+ EPU `.xml` sidecar, `.jpg`, `.gain`) | MRC2014 / EMPIAR / REMBI |
-  | EyeLink eye tracking | `.asc` (text export of an EDF recording) | BIDS eye-tracking extension (BEP020) |
+  | EyeLink eye tracking | `.asc` (text export of an EDF recording) | BIDS eye-tracking recordings (formerly BEP020) |
   | Shapefile and GeoJSON | `.shp` (+ `.shx` `.dbf` `.prj` `.cpg`), `.geojson` | ISO 19115 / ESRI Shapefile / RFC 7946 |
-  | OME-Zarr (light-sheet, BIDS Microscopy) | `.zarr` folder, or an uncompressed BIDS `.tar` (read in place, never extracted) | OME-NGFF 0.4 / BIDS Microscopy / REMBI |
+  | OME-Zarr (light-sheet, BIDS Microscopy) | `.zarr` folder, or an uncompressed BIDS `.tar` (read in place, never extracted) | OME-NGFF 0.4 and 0.5 / BIDS Microscopy / REMBI |
   | PPMstar (stellar hydrodynamics output) | `.rprof` `.hstry` `.include` `.F` and raw cube blocks `.aaa`–`.ccc` | IVOA SimDM (descriptive core) |
 
   Formats sharing an extension (TIFF / OME-TIFF / GeoTIFF all use

@@ -7,7 +7,7 @@
 
 import os
 
-_STD = "BIDS eye-tracking (BEP020) / EyeLink"
+_STD = "BIDS eye-tracking / EyeLink"
 
 # Fraction of samples without a gaze position above which a file is flagged.
 # Blinks alone leave under ~10%; in the 334 files of FRDR deposit 1835 the

@@ -320,7 +320,7 @@ Added for the FRDR 1828 deposit (mouse MRI in BIDS + light-sheet OME-Zarr).
   also the ESRI ASCII grid extension) is reported as not EyeLink. Screen
   distance and size are only available when the experiment code logged them
   as a message, and the distance has no unit, so a suggestion asks for
-  confirmation. Field names follow BEP020, which is still a proposal.
+  confirmation. Field names follow the BIDS eye-tracking recordings (formerly BEP020, now part of the BIDS specification).
   Validation absence is a suggestion, not a flag: in the real deposit 92% of
   files had none because the participant was calibrated once per session.
 - **Vector GIS** (`vector_parser.py`): a shapefile is decoded from its fixed

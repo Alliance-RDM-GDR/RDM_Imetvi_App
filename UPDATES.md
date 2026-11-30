@@ -23,6 +23,28 @@ listed newest first. For how the pieces fit together, see
   other continuous recordings specification), the Leica LIF page
   (Bio-Formats notes) and the ASPRS LAS page (OGC LAS standard).
   `iso.org` and `cipa.jp` refuse automated requests but are valid.
+- **Standards audit, context by context** (names, links and "not covered"
+  text checked against the official documents):
+  - *Eye Tracking*: eye tracking is now part of BIDS (physiological
+    recordings, `PhysioType` `eyetrack`; stable release 1.11.2), so the
+    "BEP020 is still a proposal" claim and the `_eyetrack.tsv.gz` file name
+    were wrong. Fixed in the registry (EN/FR), ARCHITECTURE and README.
+    The field names the app uses match the final specification.
+  - *NetCDF*: the entry said "ISO 19115 via CF", but CF does not map to
+    ISO 19115; ACDD does. It now names CF with ACDD discovery attributes,
+    and keeps ISO 19115 as a link.
+  - *HDF5*: now described as a generic container with no metadata standard
+    of its own; CF and NeXus added as the conventions that apply.
+  - *OME-Zarr*: names NGFF 0.4 and 0.5 (the parser already reads both) and
+    drops the outdated "BEP031" (BIDS Microscopy is part of the
+    specification).
+  - *GeoTIFF* gains the OGC GeoTIFF standard; *Astronomy* gains the FITS WCS
+    papers; *BIDS (MRI)* gains a link to the current specification.
+  - Left as they were: the BIDS (MRI) suggestions are written against
+    BIDS 1.9.0 (the current release is 1.11.2, not re-checked rule by rule);
+    the astrophysical-simulation entry uses IVOA SimDM for its descriptive
+    core only, and its second link (FAIR principles) is a guideline rather
+    than a metadata standard.
 - Tests: `tests/test_standards_links.py` (well-formed https links, FR extra
   links in step with EN, the old dead URLs stay gone). 384 passing.
 

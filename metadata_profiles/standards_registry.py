@@ -52,6 +52,9 @@ STANDARDS_REGISTRY = {
         "reference_url": "https://www.iso.org/standard/53798.html",
         "secondary_url": "https://www.fgdc.gov/metadata/iso-standards",
         "secondary_label": "FGDC — ISO geospatial metadata overview",
+        "extra_links": [
+            ('OGC — GeoTIFF standard', 'https://www.ogc.org/standards/geotiff/'),
+        ],
         "covered": [
             "Spatial reference: CRS (EPSG code, WKT), bounding box, pixel "
             "resolution, band count and descriptions, no-data value, band "
@@ -91,6 +94,9 @@ STANDARDS_REGISTRY = {
         "reference_url": "https://bids-specification.readthedocs.io/en/v1.9.0/",
         "secondary_url": "https://nifti.nimh.nih.gov/nifti-1",
         "secondary_label": "NIfTI-1 header specification (also: ARRIVE 2.0 guidelines, arriveguidelines.org)",
+        "extra_links": [
+            ('BIDS — current release of the specification', 'https://bids-specification.readthedocs.io/en/stable/'),
+        ],
         "covered": [
             "Image geometry from the NIfTI header: matrix size, voxel size and "
             "units, volume count and time step, data type, orientation, "
@@ -122,12 +128,13 @@ STANDARDS_REGISTRY = {
         ],
     },
     "Microscopy (OME-Zarr)": {
-        "standard_name": "OME-NGFF 0.4 (OME-Zarr) with BIDS Microscopy (BEP031) and REMBI",
+        "standard_name": 'OME-NGFF (OME-Zarr, 0.4 and 0.5) with BIDS Microscopy and REMBI',
         "reference_url": "https://ngff.openmicroscopy.org/0.4/",
         "secondary_url": "https://bids-specification.readthedocs.io/en/stable/modality-specific-files/microscopy.html",
         "secondary_label": "BIDS Microscopy specification (also: REMBI, doi:10.1038/s41592-021-01166-8)",
         "extra_links": [
             ('REMBI guidance (BioImage Archive)', 'https://www.ebi.ac.uk/bioimage-archive/rembi-help-overview/'),
+            ('OME-NGFF 0.5 specification (Zarr v3)', 'https://ngff.openmicroscopy.org/specifications/0.5/index.html'),
         ],
         "covered": [
             "OME-NGFF: axes (names, types, units), multiscale pyramid levels, "
@@ -234,7 +241,7 @@ STANDARDS_REGISTRY = {
         ],
     },
     "Eye Tracking": {
-        "standard_name": "BIDS eye-tracking extension (BEP020) — SR Research EyeLink",
+        "standard_name": 'BIDS eye-tracking recordings (formerly BEP020) — SR Research EyeLink',
         "reference_url": "https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html",
         "secondary_url": "https://www.sr-research.com/support/",
         "secondary_label": "SR Research — EyeLink support",
@@ -260,8 +267,8 @@ STANDARDS_REGISTRY = {
         "not_covered": [
             "Participant, session, task and stimulus descriptions: the ASC holds none "
             "beyond what the experiment code logged as messages.",
-            "Conversion to BIDS (_eyetrack.tsv.gz and its .json sidecar): BEP020 is "
-            "still a proposal; this app reports the fields, it does not write them.",
+            "Conversion to BIDS (a _physio.tsv.gz with PhysioType \"eyetrack\", its .json "
+            "sidecar and _physioevents): this app reports the fields, it does not write them.",
             "Gaze data quality beyond the tracker's own validation (precision, "
             "data loss per trial, drift): analysis, not metadata.",
             "Other trackers (Tobii, Pupil Labs) and binary EDF files.",
@@ -339,10 +346,14 @@ STANDARDS_REGISTRY = {
         ],
     },
     "General / HDF5": {
-        "standard_name": "HDF5 (Hierarchical Data Format, version 5)",
+        "standard_name": 'HDF5 — generic container (it defines no metadata standard of its own)',
         "reference_url": "https://www.hdfgroup.org/solutions/hdf5/",
         "secondary_url": "https://docs.h5py.org/",
         "secondary_label": "h5py documentation",
+        "extra_links": [
+            ('CF Conventions — climate and forecast data', 'https://cfconventions.org/'),
+            ('NeXus — HDF5-based standard for neutron, X-ray and muon data', 'https://www.nexusformat.org/'),
+        ],
         "covered": [
             "Container structure: groups, datasets, dimensions, data types, "
             "compression filters (gzip, szip, lzf, etc.).",
@@ -361,10 +372,13 @@ STANDARDS_REGISTRY = {
         ],
     },
     "Remote Sensing (NetCDF)": {
-        "standard_name": "ISO 19115 (Geographic Information — Metadata) via CF Conventions",
-        "reference_url": "https://www.iso.org/standard/53798.html",
-        "secondary_url": "https://cfconventions.org/",
-        "secondary_label": "CF Conventions for Climate and Forecast metadata",
+        "standard_name": 'CF Conventions with ACDD discovery attributes (maps to ISO 19115)',
+        "reference_url": 'https://cfconventions.org/',
+        "secondary_url": 'https://wiki.esipfed.org/Attribute_Convention_for_Data_Discovery_1-3',
+        "secondary_label": 'ACDD 1.3 — Attribute Convention for Data Discovery',
+        "extra_links": [
+            ('ISO 19115 — Geographic Information, Metadata', 'https://www.iso.org/standard/53798.html'),
+        ],
         "covered": [
             "Global attributes: Conventions version, institution, title, "
             "processing history, source.",
@@ -442,6 +456,9 @@ STANDARDS_REGISTRY = {
         "reference_url": "https://fits.gsfc.nasa.gov/fits_standard.html",
         "secondary_url": "https://docs.astropy.org/en/stable/io/fits/",
         "secondary_label": "astropy.io.fits documentation",
+        "extra_links": [
+            ('FITS WCS — World Coordinate System papers', 'https://fits.gsfc.nasa.gov/fits_wcs.html'),
+        ],
         "covered": [
             "Header cards: telescope, instrument, object, observation date "
             "(DATE-OBS, MJD-OBS, DATE-END), exposure time, filter, dimensions, "
